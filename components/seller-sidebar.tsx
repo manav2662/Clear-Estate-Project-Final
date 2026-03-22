@@ -11,6 +11,7 @@ import {
   Users,
   User,
   LogOut,
+  MessageSquare,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar"
@@ -21,6 +22,7 @@ const navItems = [
   { icon: List, label: "My Listings", href: "/seller/listings" },
   { icon: PlusCircle, label: "Add Property", href: "/seller/add" },
   { icon: Users, label: "Buyer Requests", href: "/seller/requests" },
+  { icon: MessageSquare, label: "Negotiations", href: "/seller/negotiations" },
   { icon: User, label: "Profile", href: "/seller/profile" },
 ]
 

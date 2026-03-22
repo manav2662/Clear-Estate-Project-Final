@@ -1,0 +1,182 @@
+
+> negotiation-server@1.0.0 dev
+> nodemon index.ts
+
+[33m[nodemon] 3.1.14[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): *.*[39m
+[33m[nodemon] watching extensions: ts,json[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[dotenv@17.3.1] injecting env (0) from .env -- tip: 🤖 agentic secret storage: https://dotenvx.com/as2
+⚠️  Notice: MONGODB_URI not found in environment. Using local MongoDB placeholder.
+⏳ Connecting to MongoDB...
+❌ MongoDB Connection Error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+⚠️  Backend will continue in MOCK MODE for development.
+MongoDB connected and initialized.
+Socket handlers initialized.
+Negotiation Server running on http://localhost:3002
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  write to custom object with { processEnv: myObject }
+⚠️  Notice: MONGODB_URI not found in environment. Using local MongoDB placeholder.
+⏳ Connecting to MongoDB...
+❌ MongoDB Connection Error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+⚠️  Backend will continue in MOCK MODE for development.
+MongoDB connected and initialized.
+Socket handlers initialized.
+Negotiation Server running on http://localhost:3002
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  enable debug logging with { debug: true }
+C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:859
+    return new TSError(diagnosticText, diagnosticCodes, diagnostics);
+           ^
+TSError: ⨯ Unable to compile TypeScript:
+routes/negotiationRoutes.ts(2,41): error TS2307: Cannot find module '../services/mongoNegotiationService' or its corresponding type declarations.
+
+    at createTSError (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:859:12)
+    at reportTSError (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:863:19)
+    at getOutput (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1077:36)
+    at Object.compile (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1433:41)
+    at Module.m._compile (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1617:30)
+    at node:internal/modules/cjs/loader:1943:10
+    at Object.require.extensions.<computed> [as .ts] (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1621:12)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19) {
+  diagnosticCodes: [ 2307 ]
+}
+[31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:859
+    return new TSError(diagnosticText, diagnosticCodes, diagnostics);
+           ^
+TSError: ⨯ Unable to compile TypeScript:
+index.ts(9,31): error TS2307: Cannot find module './routes/negotiationRoutes' or its corresponding type declarations.
+
+    at createTSError (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:859:12)
+    at reportTSError (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:863:19)
+    at getOutput (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1077:36)
+    at Object.compile (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1433:41)
+    at Module.m._compile (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1617:30)
+    at node:internal/modules/cjs/loader:1943:10
+    at Object.require.extensions.<computed> [as .ts] (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1621:12)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19) {
+  diagnosticCodes: [ 2307 ]
+}
+[31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:859
+    return new TSError(diagnosticText, diagnosticCodes, diagnostics);
+           ^
+TSError: ⨯ Unable to compile TypeScript:
+index.ts(11,42): error TS2307: Cannot find module './sockets/negotiationHandler' or its corresponding type declarations.
+
+    at createTSError (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:859:12)
+    at reportTSError (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:863:19)
+    at getOutput (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1077:36)
+    at Object.compile (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1433:41)
+    at Module.m._compile (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1617:30)
+    at node:internal/modules/cjs/loader:1943:10
+    at Object.require.extensions.<computed> [as .ts] (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1621:12)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19) {
+  diagnosticCodes: [ 2307 ]
+}
+[31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[32m[nodemon] restarting due to changes...[39m
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  write to custom object with { processEnv: myObject }
+[32m[nodemon] starting `ts-node index.ts`[39m
+[dotenv@17.3.1] injecting env (0) from .env -- tip: 🔐 encrypt with Dotenvx: https://dotenvx.com
+⚠️  Notice: MONGODB_URI not found in environment. Using local MongoDB placeholder.
+⏳ Connecting to MongoDB...
+❌ MongoDB Connection Error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+⚠️  Backend will continue in MOCK MODE for development.
+MongoDB unavailable. Negotiation chat requires MONGODB_URI for persistent storage.
+Socket handlers initialized.
+Negotiation Server running on http://localhost:3002
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[dotenv@17.3.1] injecting env (0) from .env -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`
+⚠️  Notice: MONGODB_URI not found in environment. Using local MongoDB placeholder.
+⏳ Connecting to MongoDB...
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }
+⚠️  Notice: MONGODB_URI not found in environment. Using local MongoDB placeholder.
+⏳ Connecting to MongoDB...
+❌ MongoDB Connection Error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+⚠️  Backend will continue in MOCK MODE for development.
+MongoDB unavailable. Negotiation chat requires MONGODB_URI for persistent storage.
+Socket handlers initialized.
+Negotiation Server running on http://localhost:3002
+⚠️  Serving mock properties (DB disconnected)
+⚠️  Serving mock properties (DB disconnected)
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:859
+    return new TSError(diagnosticText, diagnosticCodes, diagnostics);
+           ^
+TSError: ⨯ Unable to compile TypeScript:
+index.ts(9,31): error TS2307: Cannot find module './routes/negotiationRoutes' or its corresponding type declarations.
+index.ts(11,42): error TS2307: Cannot find module './sockets/negotiationHandler' or its corresponding type declarations.
+
+    at createTSError (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:859:12)
+    at reportTSError (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:863:19)
+    at getOutput (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1077:36)
+    at Object.compile (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1433:41)
+    at Module.m._compile (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1617:30)
+    at node:internal/modules/cjs/loader:1943:10
+    at Object.require.extensions.<computed> [as .ts] (C:\Users\adhik\Downloads\Clear Estate Project\server\node_modules\ts-node\src\index.ts:1621:12)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19) {
+  diagnosticCodes: [ 2307, 2307 ]
+}
+[31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚡️ secrets for agents: https://dotenvx.com/as2
+⚠️  Notice: MONGODB_URI not found in environment. Using local MongoDB placeholder.
+⏳ Connecting to MongoDB...
+❌ MongoDB Connection Error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+⚠️  Backend will continue in MOCK MODE for development.
+MongoDB connected and initialized.
+Socket handlers initialized.
+Negotiation Server running on http://localhost:3002
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[dotenv@17.3.1] injecting env (0) from .env -- tip: 🛡️ auth for agents: https://vestauth.com
+⚠️  Notice: MONGODB_URI not found in environment. Using local MongoDB placeholder.
+⏳ Connecting to MongoDB...
+❌ MongoDB Connection Error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+⚠️  Backend will continue in MOCK MODE for development.
+MongoDB connected and initialized.
+Socket handlers initialized.
+Negotiation Server running on http://localhost:3002

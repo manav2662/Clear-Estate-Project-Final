@@ -16,7 +16,6 @@ import {
   BedDouble,
   Square,
   Bell,
-  Globe,
 } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -31,10 +30,6 @@ import {
 } from "@/components/ui/dialog"
 import dynamic from "next/dynamic"
 
-const PropertyGlobe = dynamic(() => import("@/components/property-globe"), {
-  ssr: false,
-})
-
 import { ExpandingSearchDock } from "@/components/ui/expanding-search-dock-shadcnui"
 
 const properties = [
@@ -48,8 +43,6 @@ const properties = [
     sqft: "3,500",
     image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=400&h=300&fit=crop",
     status: "New",
-    lat: 28.5703,
-    lng: 77.3218,
   },
   {
     id: 2,
@@ -61,8 +54,6 @@ const properties = [
     sqft: "2,200",
     image: "https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?w=400&h=300&fit=crop",
     status: "Featured",
-    lat: 17.4156,
-    lng: 78.4394,
   },
   {
     id: 3,
@@ -74,8 +65,6 @@ const properties = [
     sqft: "4,800",
     image: "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=400&h=300&fit=crop",
     status: "Hot",
-    lat: 22.5510,
-    lng: 88.3524,
   },
   {
     id: 4,
@@ -87,8 +76,6 @@ const properties = [
     sqft: "1,800",
     image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop",
     status: "New",
-    lat: 12.9784,
-    lng: 77.6408,
   },
   {
     id: 5,
@@ -100,8 +87,6 @@ const properties = [
     sqft: "3,100",
     image: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=400&h=300&fit=crop",
     status: "Featured",
-    lat: 18.5684,
-    lng: 73.9113,
   },
   {
     id: 6,
@@ -113,8 +98,6 @@ const properties = [
     sqft: "2,400",
     image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&h=300&fit=crop",
     status: "Hot",
-    lat: 13.0421,
-    lng: 80.2478,
   },
   {
     id: 7,
@@ -126,8 +109,6 @@ const properties = [
     sqft: "5,500",
     image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=300&fit=crop",
     status: "Active",
-    lat: 28.6432,
-    lng: 77.1219,
   },
   {
     id: 8,
@@ -139,8 +120,6 @@ const properties = [
     sqft: "3,800",
     image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=300&fit=crop",
     status: "New",
-    lat: 26.8523,
-    lng: 80.9926,
   },
   {
     id: 9,
@@ -152,8 +131,6 @@ const properties = [
     sqft: "4,500",
     image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&h=300&fit=crop",
     status: "Featured",
-    lat: 18.9439,
-    lng: 72.8227,
   },
   {
     id: 10,
@@ -165,8 +142,6 @@ const properties = [
     sqft: "2,800",
     image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=400&h=300&fit=crop",
     status: "Hot",
-    lat: 23.0360,
-    lng: 72.5695,
   }
 ]
 
@@ -177,7 +152,6 @@ export default function BuyerDashboard() {
   const [location, setLocation] = useState("All Locations")
   const [searchQuery, setSearchQuery] = useState("")
   const [userName, setUserName] = useState<string | null>(null)
-  const [showGlobe, setShowGlobe] = useState(false)
   const [selectedProperty, setSelectedProperty] = useState<any>(null)
   const [savedProperties, setSavedProperties] = useState<any[]>([])
   const [animatingHeartId, setAnimatingHeartId] = useState<number | null>(null)
@@ -497,14 +471,6 @@ export default function BuyerDashboard() {
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-semibold text-white">Featured Homes</h2>
           <div className="flex gap-4">
-            <Button
-              variant="outline"
-              onClick={() => setShowGlobe(true)}
-              className="gradient-primary text-white border-none hover:opacity-90 w-10 h-10 p-0 group"
-            >
-              <Globe className="w-5 h-5 transition-transform duration-300 ease-in-out group-hover:scale-110" />
-            </Button>
-
             <Button variant="ghost" className="text-primary hover:text-accent hover:bg-primary/10">
               View All
             </Button>
@@ -585,129 +551,103 @@ export default function BuyerDashboard() {
       </section>
 
 
-      {/* Globe Modal */}
-      <Dialog open={showGlobe} onOpenChange={setShowGlobe}>
-        <DialogContent className="!max-w-[75vw] !w-[75vw] !h-[75vh] p-0 flex flex-col bg-sidebar/90 border-border overflow-hidden transition-all duration-500 ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95">
-          <DialogHeader className="p-4 border-b border-border absolute z-20 w-full bg-background/50 backdrop-blur-sm">
-            <DialogTitle className="text-white">Global Property Explorer</DialogTitle>
-          </DialogHeader>
-          <div className="flex-1 w-full h-full relative">
-            <PropertyGlobe properties={properties} onPropertyClick={(prop) => setSelectedProperty(prop)} />
-          </div>
-          
-          {selectedProperty && (
-            <div className="absolute bottom-6 right-6 z-20 w-80 fade-in slide-up">
-              <Card className="glass-card border-border/50 overflow-hidden shadow-2xl relative">
-                <button 
-                  className="absolute top-2 right-2 p-1 bg-black/50 hover:bg-black text-white rounded-full z-10 transition-colors"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    setSelectedProperty(null)
-                  }}
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
-                <div className="h-32 overflow-hidden w-full relative">
-                  <img src={selectedProperty.image} className="w-full h-full object-cover" />
-                </div>
-                <CardContent className="p-4 bg-background">
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="font-semibold text-white truncate max-w-[80%]">{selectedProperty.title}</h3>
-                    <Badge className="gradient-primary text-[10px] px-1.5 py-0 h-4">{selectedProperty.status}</Badge>
-                  </div>
-                  <p className="text-xl font-bold text-primary mb-1">{selectedProperty.price}</p>
-                  <p className="text-xs text-muted-foreground flex items-center gap-1 mb-3">
-                    <MapPin className="w-3 h-3" />
-                    {selectedProperty.location}
-                  </p>
-                  <Button 
-                    onClick={() => router.push('/buyer/property/' + selectedProperty.id)}
-                    className="w-full h-8 text-xs gradient-primary text-white hover:opacity-90 transition-opacity"
-                  >
-                    View Property
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+
 
       {/* Filter Modal */}
       <Dialog open={isFilterOpen} onOpenChange={setIsFilterOpen}>
-        <DialogContent className="sm:max-w-[425px] bg-sidebar/95 border-border backdrop-blur-xl">
-          <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-white">Filters</DialogTitle>
+        <DialogContent className="sm:max-w-2xl bg-background/95 border-border/50 backdrop-blur-2xl shadow-[0_0_50px_rgba(0,0,0,0.5)] rounded-3xl p-6 md:p-10">
+          <DialogHeader className="mb-2">
+            <DialogTitle className="text-3xl font-extrabold text-white tracking-tight">Advanced Filters</DialogTitle>
           </DialogHeader>
-          <div className="grid gap-6 py-4">
-            <div className="space-y-3">
-              <h4 className="font-medium text-white text-sm">Price Range (₹)</h4>
-              <div className="flex items-center gap-4">
-                <Input
-                  type="number"
-                  placeholder="Min"
-                  value={minPrice}
-                  onChange={(e) => setMinPrice(e.target.value)}
-                  className="bg-secondary/50 border-border/50 text-white placeholder:text-muted-foreground focus:border-primary focus:orange-glow-sm"
-                />
-                <span className="text-muted-foreground">-</span>
-                <Input
-                  type="number"
-                  placeholder="Max"
-                  value={maxPrice}
-                  onChange={(e) => setMaxPrice(e.target.value)}
-                  className="bg-secondary/50 border-border/50 text-white placeholder:text-muted-foreground focus:border-primary focus:orange-glow-sm"
-                />
+          <div className="grid gap-10 py-2 mt-4">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h4 className="font-bold text-lg text-white">Price Range</h4>
+                <span className="text-sm text-primary font-bold bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20 shadow-inner">
+                  {minPrice ? `₹${minPrice}` : "₹0"} - {maxPrice ? `₹${maxPrice}` : "Max"}
+                </span>
+              </div>
+              <div className="flex items-center gap-6">
+                <div className="relative flex-1 group">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground text-sm font-bold uppercase tracking-wider">Min ₹</span>
+                  <Input
+                    type="number"
+                    value={minPrice}
+                    onChange={(e) => setMinPrice(e.target.value)}
+                    className="pl-16 h-14 text-lg bg-secondary/30 border-border/50 text-white focus:ring-2 focus:ring-primary/40 focus:border-primary focus:shadow-[0_0_20px_rgba(255,106,0,0.2)] transition-all rounded-2xl"
+                  />
+                </div>
+                <span className="text-muted-foreground font-bold">-</span>
+                <div className="relative flex-1 group">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground text-sm font-bold uppercase tracking-wider">Max ₹</span>
+                  <Input
+                    type="number"
+                    value={maxPrice}
+                    onChange={(e) => setMaxPrice(e.target.value)}
+                    className="pl-16 h-14 text-lg bg-secondary/30 border-border/50 text-white focus:ring-2 focus:ring-primary/40 focus:border-primary focus:shadow-[0_0_20px_rgba(255,106,0,0.2)] transition-all rounded-2xl"
+                  />
+                </div>
+              </div>
+              <div className="flex gap-4 items-center px-2">
+                <input type="range" className="w-full accent-primary h-2 bg-secondary/50 rounded-lg appearance-none cursor-pointer hover:scale-[1.01] transition-transform shadow-inner" min="0" max="50000000" step="500000" value={minPrice || "0"} onChange={e => setMinPrice(e.target.value)} />
+                <input type="range" className="w-full accent-primary h-2 bg-secondary/50 rounded-lg appearance-none cursor-pointer hover:scale-[1.01] transition-transform shadow-inner" min="0" max="100000000" step="500000" value={maxPrice || "100000000"} onChange={e => setMaxPrice(e.target.value)} />
               </div>
             </div>
 
-            <div className="space-y-3">
-              <h4 className="font-medium text-white text-sm">Area (sqft)</h4>
-              <div className="flex items-center gap-4">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h4 className="font-bold text-lg text-white">Area (sqft)</h4>
+                <span className="text-sm text-primary font-bold bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20 shadow-inner">
+                  {minArea ? `${minArea}` : "0"} - {maxArea ? `${maxArea}` : "Max"} sqft
+                </span>
+              </div>
+              <div className="flex items-center gap-6">
                 <Input
                   type="number"
-                  placeholder="Min"
+                  placeholder="Min sqft"
                   value={minArea}
                   onChange={(e) => setMinArea(e.target.value)}
-                  className="bg-secondary/50 border-border/50 text-white placeholder:text-muted-foreground focus:border-primary focus:orange-glow-sm"
+                  className="h-14 text-lg bg-secondary/30 border-border/50 text-white focus:ring-2 focus:ring-primary/40 focus:border-primary focus:shadow-[0_0_20px_rgba(255,106,0,0.2)] transition-all rounded-2xl text-center"
                 />
-                <span className="text-muted-foreground">-</span>
+                <span className="text-muted-foreground font-bold">-</span>
                 <Input
                   type="number"
-                  placeholder="Max"
+                  placeholder="Max sqft"
                   value={maxArea}
                   onChange={(e) => setMaxArea(e.target.value)}
-                  className="bg-secondary/50 border-border/50 text-white placeholder:text-muted-foreground focus:border-primary focus:orange-glow-sm"
+                  className="h-14 text-lg bg-secondary/30 border-border/50 text-white focus:ring-2 focus:ring-primary/40 focus:border-primary focus:shadow-[0_0_20px_rgba(255,106,0,0.2)] transition-all rounded-2xl text-center"
                 />
+              </div>
+              <div className="flex gap-4 items-center px-2">
+                <input type="range" className="w-full accent-primary h-2 bg-secondary/50 rounded-lg appearance-none cursor-pointer hover:scale-[1.01] transition-transform shadow-inner" min="0" max="5000" step="100" value={minArea || "0"} onChange={e => setMinArea(e.target.value)} />
+                <input type="range" className="w-full accent-primary h-2 bg-secondary/50 rounded-lg appearance-none cursor-pointer hover:scale-[1.01] transition-transform shadow-inner" min="0" max="10000" step="100" value={maxArea || "10000"} onChange={e => setMaxArea(e.target.value)} />
               </div>
             </div>
 
-            <div className="space-y-3">
-              <h4 className="font-medium text-white text-sm">Family Size (BHK)</h4>
-              <div className="flex flex-wrap gap-2">
+            <div className="space-y-5">
+              <h4 className="font-bold text-lg text-white">Family Size (BHK)</h4>
+              <div className="grid grid-cols-3 gap-4">
                 {["1 BHK", "2-3 BHK", "4+ BHK"].map((bhk) => (
-                  <Badge
+                  <button
                     key={bhk}
-                    className={`cursor-pointer px-3 py-1.5 transition-all ${
+                    className={`py-4 px-3 rounded-2xl text-base font-bold transition-all duration-300 border outline-none focus:ring-4 focus:ring-primary/30 focus:ring-offset-2 focus:ring-offset-background ${
                       selectedBHKs.includes(bhk)
-                        ? "gradient-primary text-white border-transparent"
-                        : "bg-secondary/50 text-muted-foreground hover:text-white border border-border/50 hover:border-primary/50"
+                        ? "gradient-primary text-white border-transparent shadow-[0_0_20px_rgba(255,106,0,0.5)] scale-[1.03] orange-glow"
+                        : "bg-secondary/30 text-muted-foreground hover:text-white border-border/50 hover:border-primary/50 hover:bg-secondary/50 hover:scale-[1.01]"
                     }`}
                     onClick={() => toggleBHK(bhk)}
                   >
-                    {bhk === "1 BHK" && "1-2 people (1 BHK)"}
-                    {bhk === "2-3 BHK" && "3-4 people (2-3 BHK)"}
-                    {bhk === "4+ BHK" && "5+ people (4+ BHK)"}
-                  </Badge>
+                    {bhk}
+                  </button>
                 ))}
               </div>
             </div>
           </div>
-          <div className="flex gap-3 justify-end mt-4">
-            <Button variant="ghost" onClick={resetFilters} className="text-muted-foreground hover:text-white">
-              Reset
+          <div className="flex gap-4 justify-end mt-6 pt-6 border-t border-border/50">
+            <Button variant="ghost" onClick={resetFilters} className="text-muted-foreground hover:text-white rounded-xl h-12 px-6 font-bold text-base">
+              Reset All
             </Button>
-            <Button onClick={() => setIsFilterOpen(false)} className="gradient-primary text-white hover:opacity-90">
+            <Button onClick={() => setIsFilterOpen(false)} className="gradient-primary text-white hover:opacity-90 rounded-xl h-12 px-8 hover:shadow-[0_0_15px_rgba(255,106,0,0.5)] transition-all shadow-lg font-bold text-base">
               Apply Filters
             </Button>
           </div>
