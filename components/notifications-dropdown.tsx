@@ -33,7 +33,7 @@ export function NotificationDropdown({ userId }: { userId: string }) {
 
   const fetchNotifications = async () => {
     try {
-      const res = await fetch(`http://localhost:3001/api/notifications/${userId}`)
+      const res = await fetch(`http://localhost:3002/api/notifications/${userId}`)
       if (!res.ok) throw new Error("Server error")
       const data = await res.json()
       setNotifications(data)
@@ -87,13 +87,13 @@ export function NotificationDropdown({ userId }: { userId: string }) {
         <ScrollArea className="h-[400px]">
           {notifications.length > 0 ? (
             <div className="flex flex-col">
-              {notifications.map((notif) => (
+              {notifications.map((notif, index) => (
                 <div
-                  key={notif._id}
-                  onClick={() => markAsRead(notif._id)}
-                  className={`p-4 border-b border-border/30 cursor-pointer transition-all hover:bg-white/[0.03] relative ${!notif.isRead ? "bg-primary/[0.03]" : ""}`}
+                  key={notif._id || (notif as any).id || index}
+                  onClick={() => markAsRead(notif._id || (notif as any).id)}
+                  className={`p-4 border-b border-border/30 cursor-pointer transition-all hover:bg-white/[0.03] relative ${!(notif.isRead || (notif as any).read) ? "bg-primary/[0.03]" : ""}`}
                 >
-                  {!notif.isRead && (
+                  {!(notif.isRead || (notif as any).read) && (
                     <div className="absolute left-1 top-1/2 -translate-y-1/2 w-1 h-8 bg-primary rounded-r-full" />
                   )}
                   <div className="flex gap-4">
@@ -106,7 +106,7 @@ export function NotificationDropdown({ userId }: { userId: string }) {
                           <Info className="w-5 h-5" />}
                     </div>
                     <div className="flex-1">
-                      <p className={`text-sm leading-relaxed ${!notif.isRead ? "text-white font-semibold" : "text-muted-foreground"}`}>
+                      <p className={`text-sm leading-relaxed ${!(notif.isRead || (notif as any).read) ? "text-white font-semibold" : "text-muted-foreground"}`}>
                         {notif.text}
                       </p>
                       <p className="text-[10px] text-muted-foreground mt-2 font-medium uppercase tracking-tighter">

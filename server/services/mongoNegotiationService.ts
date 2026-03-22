@@ -3,8 +3,8 @@ import { v4 as uuidv4 } from 'uuid';
 import { isMongoConnected } from '../lib/mongoDb';
 
 const MOCK_NOTIFICATIONS = [
-  { id: "n-1", type: "offer", text: "New offer of â‚¹1,02,00,000 for Modern Luxury Villa", isRead: false, createdAt: new Date() },
-  { id: "n-2", type: "message", text: "New message from Buyer regarding Heritage Estate", isRead: true, createdAt: new Date(Date.now() - 3600000) }
+  { _id: "n-1", id: "n-1", type: "offer", text: "New offer of ₹1,02,00,000 for Modern Luxury Villa", isRead: false, createdAt: new Date() },
+  { _id: "n-2", id: "n-2", type: "message", text: "New message from Buyer regarding Heritage Estate", isRead: true, createdAt: new Date(Date.now() - 3600000) }
 ];
 
 const MOCK_MESSAGES = [
@@ -93,7 +93,8 @@ export const mongoNegotiationService = {
   async addNotification(userId: string, type: 'message' | 'offer' | 'deal_update', text: string) {
     if (!isMongoConnected) {
       console.log('âš ï¸  Mock Notification added:', text);
-      return { id: uuidv4(), user_id: userId, type, text, isRead: false, createdAt: new Date() };
+      const id = uuidv4();
+      return { _id: id, id: id, user_id: userId, type, text, isRead: false, createdAt: new Date() };
     }
     const notif = new Notification({
       user_id: userId,
