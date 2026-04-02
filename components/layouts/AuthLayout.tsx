@@ -2,7 +2,6 @@
 
 import { ReactNode } from "react"
 import { usePathname } from "next/navigation"
-import { WebGLShader } from "@/components/ui/web-gl-shader"
 
 interface AuthLayoutProps {
   children: ReactNode
@@ -12,15 +11,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
   const pathname = usePathname()
 
   return (
-    <main className="relative w-full h-screen overflow-hidden bg-background">
-      {/* Background Shader */}
-      <div 
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{ filter: "brightness(1.2) contrast(1.1) blur(0.3px)" }}
-      >
-        <WebGLShader />
-      </div>
-
+    <main className="relative w-full h-screen overflow-hidden animated-gradient-bg">
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/20 z-[1] pointer-events-none" />
 
