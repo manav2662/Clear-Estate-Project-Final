@@ -180,3 +180,55 @@ Negotiation Server running on http://localhost:3002
 MongoDB connected and initialized.
 Socket handlers initialized.
 Negotiation Server running on http://localhost:3002
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }
+⚠️  Notice: MONGODB_URI not found in environment. Using local MongoDB placeholder.
+⏳ Connecting to MongoDB...
+❌ MongoDB Connection Error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+⚠️  Backend will continue in MOCK MODE for development.
+MongoDB connected and initialized.
+Socket handlers initialized.
+Negotiation Server running on http://localhost:3002
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[dotenv@17.3.1] injecting env (0) from .env -- tip: 🔐 encrypt with Dotenvx: https://dotenvx.com
+⚠️  Notice: MONGODB_URI not found in environment. Using local MongoDB placeholder.
+⏳ Connecting to MongoDB...
+❌ MongoDB Connection Error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+⚠️  Backend will continue in MOCK MODE for development.
+MongoDB connected and initialized.
+Socket handlers initialized.
+Error: listen EADDRINUSE: address already in use :::3002
+    at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+    at listenInCluster (node:net:2005:12)
+    at Server.listen (node:net:2110:7)
+    at startServer (C:\Users\adhik\Downloads\Clear Estate Project\server\index.ts:55:16) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 3002
+}
+[31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node index.ts`[39m
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  enable debug logging with { debug: true }
+⚠️  Notice: MONGODB_URI not found in environment. Using local MongoDB placeholder.
+⏳ Connecting to MongoDB...
+❌ MongoDB Connection Error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+⚠️  Backend will continue in MOCK MODE for development.
+MongoDB connected and initialized.
+Socket handlers initialized.
+Error: listen EADDRINUSE: address already in use :::3002
+    at Server.setupListenHandle [as _listen2] (node:net:1948:16)
+    at listenInCluster (node:net:2005:12)
+    at Server.listen (node:net:2110:7)
+    at startServer (C:\Users\adhik\Downloads\Clear Estate Project\server\index.ts:55:16) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 3002
+}
+[31m[nodemon] app crashed - waiting for file changes before starting...[39m
