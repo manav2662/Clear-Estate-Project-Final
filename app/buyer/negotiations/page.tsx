@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
+import { useSearchParams } from "next/navigation"
 import { Send, CheckCircle2, XCircle, Clock, Building2, User, CornerDownRight, Lock, MessageCircle, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -10,6 +11,7 @@ import { useToast } from "@/components/ui/use-toast"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 import { useNegotiation } from "@/hooks/useNegotiation"
+import { getNegotiationThreads, saveNegotiationThreads } from "@/lib/negotiation-threads"
 
 const formatCurrency = (amount: number) => {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount)
@@ -124,42 +126,12 @@ const ExpiryTimer = ({ expiresAt, onExpire }: { expiresAt: string, onExpire: () 
 
 export default function BuyerNegotiations() {
   const { toast } = useToast()
+  const searchParams = useSearchParams()
   
   // Mock current user ID
   const userId = "u-buyer-1"
   
-  const [threads, setThreads] = useState<any[]>([
-    {
-      id: "neg-1001",
-      propertyId: "p-1",
-      property: {
-        title: "Modern Luxury Villa",
-        price: "₹1,03,75,000",
-        image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=400&h=300&fit=crop"
-      },
-      buyerId: "u-buyer-1",
-      buyer: { name: "John Doe", avatar: "JD" },
-      sellerId: "u-seller-1",
-      seller: { name: "Jane Smith", avatar: "JS" },
-      status: "active",
-      history: []
-    },
-    {
-      id: "neg-1002",
-      propertyId: "p-2",
-      property: {
-        title: "Downtown Penthouse",
-        price: "₹7,38,70,000",
-        image: "https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?w=400&h=300&fit=crop"
-      },
-      buyerId: "u-buyer-1",
-      buyer: { name: "John Doe", avatar: "JD" },
-      sellerId: "u-seller-1",
-      seller: { name: "Jane Smith", avatar: "JS" },
-      status: "active",
-      history: []
-    }
-  ])
+  const [threads, setThreads] = useState<any[]>([])
   const [activeDealId, setActiveDealId] = useState<string | null>(null)
   
   const { 
@@ -182,6 +154,28 @@ export default function BuyerNegotiations() {
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" })
   }, [history, activeDealId])
+
+  useEffect(() => {
+    const syncThreads = () => {
+      const storedThreads = getNegotiationThreads().filter((thread) => thread.buyerId === userId)
+      setThreads(storedThreads)
+
+      const requestedDealId = searchParams.get("dealId")
+      if (requestedDealId && storedThreads.some((thread) => thread.id === requestedDealId)) {
+        setActiveDealId(requestedDealId)
+        return
+      }
+
+      setActiveDealId((current) => {
+        if (current && storedThreads.some((thread) => thread.id === current)) return current
+        return storedThreads[0]?.id ?? null
+      })
+    }
+
+    syncThreads()
+    window.addEventListener("negotiationThreadsUpdated", syncThreads)
+    return () => window.removeEventListener("negotiationThreadsUpdated", syncThreads)
+  }, [searchParams, userId])
 
   const activeThread = threads.find(t => t.id === activeDealId)
 
@@ -211,24 +205,29 @@ export default function BuyerNegotiations() {
 
   const handleAction = (offerId: string, action: "accepted" | "rejected", amount?: number) => {
     const status = action === "accepted" ? "locked" : "rejected";
-    updateOfferStatus(status, amount);
+    updateOfferStatus(offerId, status, amount);
   }
 
   // Update thread statuses based on history
   useEffect(() => {
     if (history.length > 0 && activeDealId) {
-      setThreads(prev => prev.map(t => {
-        if (t.id === activeDealId) {
-          const lockedOffer = history.find(h => h.status === 'accepted' || h.status === 'locked')
-          return {
-            ...t,
-            history: history,
-            status: lockedOffer ? 'locked' : t.status,
-            lockedPrice: lockedOffer ? (lockedOffer.price_offer || lockedOffer.amount) : t.lockedPrice,
+      setThreads(prev => {
+        const nextThreads = prev.map(t => {
+          if (t.id === activeDealId) {
+            const lockedOffer = history.find(h => h.status === 'accepted' || h.status === 'locked')
+            return {
+              ...t,
+              history: history,
+              status: lockedOffer ? 'locked' : t.status,
+              lockedPrice: lockedOffer ? (lockedOffer.price_offer || lockedOffer.amount) : t.lockedPrice,
+              lockedAt: lockedOffer ? (lockedOffer.timestamp || new Date().toISOString()) : t.lockedAt,
+            }
           }
-        }
-        return t
-      }))
+          return t
+        })
+        saveNegotiationThreads(nextThreads)
+        return nextThreads
+      })
     }
   }, [history, activeDealId])
 

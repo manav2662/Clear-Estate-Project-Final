@@ -53,7 +53,7 @@ const PropertySchema = new mongoose_1.Schema({
     sqft: { type: String, required: true },
     image: { type: String, required: true },
     images: [{ type: String, required: true }],
-    status: { type: String, enum: ['Active', 'Pending', 'Sold'], default: 'Active' },
+    status: { type: String, enum: ['draft', 'published', 'sold'], default: 'draft' },
     views: { type: Number, default: 0 },
     saves: { type: Number, default: 0 },
     inquiries: { type: Number, default: 0 },

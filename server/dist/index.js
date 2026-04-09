@@ -45,6 +45,7 @@ dotenv.config();
 const mongoDb_1 = require("./lib/mongoDb");
 const negotiationRoutes_1 = __importDefault(require("./routes/negotiationRoutes"));
 const sellerRoutes_1 = __importDefault(require("./routes/sellerRoutes"));
+const propertyRoutes_1 = __importDefault(require("./routes/propertyRoutes"));
 const negotiationHandler_1 = require("./sockets/negotiationHandler");
 const advancedServices_1 = require("./services/advancedServices");
 const app = (0, express_1.default)();
@@ -66,6 +67,7 @@ app.options('*', (0, cors_1.default)()); // Handle preflight requests
 // Routes
 app.use('/api', negotiationRoutes_1.default);
 app.use('/api/seller', sellerRoutes_1.default);
+app.use('/api/properties', propertyRoutes_1.default);
 app.get('/health', (req, res) => {
     res.send({ status: 'ok', timestamp: new Date().toISOString() });
 });

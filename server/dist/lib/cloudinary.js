@@ -12,7 +12,8 @@ cloudinary_1.v2.config({
     api_key: process.env.CLOUDINARY_API_KEY,
     api_secret: process.env.CLOUDINARY_API_SECRET,
 });
-const storage = new multer_storage_cloudinary_1.CloudinaryStorage({
+const isCloudinaryConfigured = !!process.env.CLOUDINARY_CLOUD_NAME;
+const storage = isCloudinaryConfigured ? new multer_storage_cloudinary_1.CloudinaryStorage({
     cloudinary: cloudinary_1.v2,
     params: async (req, file) => {
         return {
@@ -21,7 +22,7 @@ const storage = new multer_storage_cloudinary_1.CloudinaryStorage({
             public_id: `${Date.now()}-${file.originalname.split('.')[0]}`,
         };
     },
-});
+}) : multer_1.default.memoryStorage();
 exports.upload = (0, multer_1.default)({
     storage: storage,
     limits: {

@@ -90,6 +90,12 @@ const handleNegotiationSockets = (io) => {
             if (!userId)
                 return;
             try {
+                io.to(`deal_${dealId}`).emit('offer_status_updated', {
+                    dealId,
+                    offerId,
+                    status,
+                    price
+                });
                 const result = await mongoNegotiationService_1.mongoNegotiationService.updateDealStatus(dealId, status, price);
                 io.to(`deal_${dealId}`).emit('deal_status_updated', result);
                 if (status === 'locked') {

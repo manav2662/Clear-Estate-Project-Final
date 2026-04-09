@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { createNegotiationThread } from "@/lib/negotiation-threads"
 
 const featuresList = [
   {
@@ -42,6 +43,77 @@ const featuresList = [
     id: "dealer-transparency"
   },
 ]
+
+const API_BASE = "http://localhost:3002/api"
+
+function mapApiPropertyToDetail(property: any) {
+  const city = property.location?.city || "Unknown City"
+  const state = property.location?.state || "NA"
+  const address = property.location?.address || `${city}, ${state}`
+  const builtUp = `${property.sqft || "0"} sq.ft`
+  const numericPrice = Number(property.numericPrice || 0)
+  const pricePerSqft = numericPrice > 0 && Number(property.sqft || 0) > 0
+    ? `Rs. ${Math.round(numericPrice / Number(property.sqft)).toLocaleString("en-IN")}`
+    : "Rs. N/A"
+
+  return {
+    id: property.id,
+    basic: {
+      title: property.title,
+      type: property.specs?.type || "Property",
+      listingType: property.status === "published" ? "Sale" : "Draft",
+      price: property.price,
+      pricePerSqft,
+    },
+    location: {
+      address,
+      city: `${city}, ${state}`,
+      pin: property.location?.pin || "N/A",
+      landmark: property.location?.landmark || "Not provided",
+      coords: property.location?.coordinates
+        ? `Lat: ${property.location.coordinates.lat}, Lng: ${property.location.coordinates.lng}`
+        : "Coordinates not available",
+    },
+    specs: {
+      totalArea: builtUp,
+      builtUp,
+      carpetArea: property.specs?.carpetArea || builtUp,
+      bhk: property.beds || 0,
+      baths: property.baths || 0,
+      balconies: property.specs?.balconies || 0,
+      floor: property.specs?.floor || "N/A",
+      totalFloors: property.specs?.totalFloors || "N/A",
+      facing: property.specs?.facing || "N/A",
+    },
+    amenities: property.amenities?.length ? property.amenities : ["Parking"],
+    condition: {
+      status: property.status === "published" ? "Published" : "Draft",
+      age: property.specs?.age || "Not provided",
+      construction: property.specs?.construction || "Ready to Move",
+      ownership: property.legalInfo || "Not provided",
+    },
+    media: {
+      image: property.image,
+    },
+    legal: {
+      rera: property.specs?.rera || "Not provided",
+      title: property.legalInfo || "Pending verification",
+      approval: property.specs?.approval || "Not provided",
+    },
+    financial: {
+      breakdown: property.price,
+      maintenance: property.specs?.maintenance || "Not provided",
+      booking: property.specs?.booking || "On request",
+    },
+    seller: {
+      name: property.specs?.sellerName || "Seller",
+      phone: property.specs?.sellerPhone || "Not available",
+      email: property.specs?.sellerEmail || "Not available",
+      agency: property.specs?.sellerAgency || "Clear Estate",
+    },
+    description: property.description || "No description provided.",
+  }
+}
 
 const detailedProperties = {
   "1": {
@@ -176,11 +248,58 @@ export default function PropertyDetailPage() {
   const [savedProperties, setSavedProperties] = useState<any[]>([])
   const [animatingHeartId, setAnimatingHeartId] = useState<number | null>(null)
   const [activeFeature, setActiveFeature] = useState<string | null>(null)
+  const [loadingProperty, setLoadingProperty] = useState(true)
+
+  const startNegotiation = () => {
+    if (!property) return
+
+    const buyerName =
+      (localStorage.getItem("userEmail") || localStorage.getItem("email") || "buyer")
+        .split("@")[0]
+        .replace(/^[a-z]/, (char) => char.toUpperCase())
+
+    const thread = createNegotiationThread({
+      propertyId: String(property.id),
+      propertyTitle: property.basic.title,
+      propertyPrice: property.basic.price,
+      propertyImage: property.media.image,
+      buyerId: "u-buyer-1",
+      buyerName,
+      sellerId: "u-seller-1",
+      sellerName: property.seller.name,
+    })
+
+    router.push(`/buyer/negotiations?dealId=${thread.id}`)
+  }
 
   useEffect(() => {
-    if (id && detailedProperties[id as keyof typeof detailedProperties]) {
-      setProperty(detailedProperties[id as keyof typeof detailedProperties])
+    const fetchProperty = async () => {
+      if (!id) return
+
+      if (detailedProperties[id as keyof typeof detailedProperties]) {
+        setProperty(detailedProperties[id as keyof typeof detailedProperties])
+        setLoadingProperty(false)
+        return
+      }
+
+      setLoadingProperty(true)
+      try {
+        const res = await fetch(`${API_BASE}/properties/${id}`)
+        if (!res.ok) {
+          setProperty(null)
+          return
+        }
+        const data = await res.json()
+        setProperty(mapApiPropertyToDetail(data))
+      } catch (error) {
+        console.error("Error fetching property details", error)
+        setProperty(null)
+      } finally {
+        setLoadingProperty(false)
+      }
     }
+
+    fetchProperty()
   }, [id])
 
   useEffect(() => {
@@ -230,6 +349,14 @@ export default function PropertyDetailPage() {
       window.dispatchEvent(new Event('savedPropertiesUpdated'))
       return next
     })
+  }
+
+  if (loadingProperty) {
+    return (
+      <div className="p-10 text-center flex items-center justify-center flex-col min-h-[50vh]">
+        <h1 className="text-2xl text-white font-bold mb-4">Loading Property...</h1>
+      </div>
+    )
   }
 
   if (!property) {
@@ -476,9 +603,17 @@ export default function PropertyDetailPage() {
                    <Mail className="w-4 h-4 text-primary" /> <span className="truncate">{property.seller.email}</span>
                  </div>
                </div>
-               <Button className="w-full gradient-primary text-white py-6 font-semibold shadow-lg hover:shadow-primary/20 hover:scale-[1.02] transition-all">
-                 Request Callback
-               </Button>
+               <div className="space-y-3">
+                 <Button
+                   className="w-full gradient-primary text-white py-6 font-semibold shadow-lg hover:shadow-primary/20 hover:scale-[1.02] transition-all"
+                   onClick={startNegotiation}
+                 >
+                   Start Live Negotiation
+                 </Button>
+                 <Button variant="outline" className="w-full border-border/50 text-white hover:bg-white/5">
+                   Request Callback
+                 </Button>
+               </div>
             </CardContent>
           </Card>
 

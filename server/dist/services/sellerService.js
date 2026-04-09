@@ -11,7 +11,7 @@ exports.sellerService = {
         const activeNegotiations = await negotiationModels_1.Deal.countDocuments({ seller_id: sellerId, status: 'active' });
         // Calculate conversion rate: (Sold properties / Total properties)
         const totalProperties = properties.length;
-        const soldProperties = properties.filter(p => p.status === 'Sold').length;
+        const soldProperties = properties.filter(p => p.status === 'sold').length;
         const conversionRate = totalProperties > 0 ? (soldProperties / totalProperties) * 100 : 0;
         return {
             totalViews,
