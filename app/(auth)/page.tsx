@@ -245,9 +245,9 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-6 text-center space-y-2">
-            <button className="text-sm text-primary hover:text-accent transition-all">
+            <Link href="/forgot-password" className="text-sm text-primary hover:text-accent transition-all inline-block">
               Forgot Password?
-            </button>
+            </Link>
             <p className="text-sm text-muted-foreground">
               Don&apos;t have an account?{" "}
               <Link href="/signup" className="text-primary hover:text-accent transition-all">

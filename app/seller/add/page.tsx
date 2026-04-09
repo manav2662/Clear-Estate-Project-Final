@@ -73,7 +73,7 @@ export default function AddProperty() {
   }
   const prevStep = () => setStep(s => Math.max(s - 1, 1))
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (submitStatus: 'draft' | 'published') => {
     if (files.length === 0) {
       toast({ title: "Validation Error", description: "Minimum 1 image required.", variant: "destructive" });
       return;
@@ -106,6 +106,7 @@ export default function AddProperty() {
       data.append('description', formData.description);
       data.append('amenities', JSON.stringify(formData.amenities.split(',').map(s => s.trim()).filter(s => s !== "")));
       data.append('seller_id', formData.seller_id);
+      data.append('status', submitStatus);
 
       const res = await fetch(`${API_BASE}/properties`, {
         method: 'POST',
@@ -118,8 +119,8 @@ export default function AddProperty() {
       }
       
       toast({
-        title: "✨ Property Published!",
-        description: "Your listing is now live and visible to buyers.",
+        title: submitStatus === 'published' ? "✨ Property Published!" : "💾 Draft Saved",
+        description: submitStatus === 'published' ? "Your listing is now live and visible to buyers." : "Your property has been saved successfully.",
       })
       router.push("/seller/listings")
     } catch (error: any) {
@@ -331,13 +332,23 @@ export default function AddProperty() {
                 Next Step <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             ) : (
-              <Button 
-                onClick={handleSubmit}
-                disabled={loading}
-                className="bg-green-600 hover:bg-green-500 text-white rounded-xl px-10 h-11 shadow-[0_0_20px_rgba(34,197,94,0.3)] transition-all uppercase text-[10px] font-extrabold tracking-widest disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {loading ? "Publishing..." : "Publish Property"}
-              </Button>
+              <div className="flex gap-4">
+                <Button 
+                  onClick={() => handleSubmit('draft')}
+                  disabled={loading}
+                  variant="outline"
+                  className="rounded-xl px-8 h-11 uppercase text-[10px] font-extrabold tracking-widest border-orange-500/50 text-orange-500 hover:bg-orange-500/10"
+                >
+                  Save as Draft
+                </Button>
+                <Button 
+                  onClick={() => handleSubmit('published')}
+                  disabled={loading}
+                  className="bg-green-600 hover:bg-green-500 text-white rounded-xl px-10 h-11 shadow-[0_0_20px_rgba(34,197,94,0.3)] transition-all uppercase text-[10px] font-extrabold tracking-widest"
+                >
+                  {loading ? "Publishing..." : "Publish Live"}
+                </Button>
+              </div>
             )}
           </div>
         </CardContent>

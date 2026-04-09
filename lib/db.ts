@@ -19,9 +19,15 @@ export async function openDb() {
       email TEXT UNIQUE NOT NULL,
       password TEXT NOT NULL,
       role TEXT NOT NULL,
+      resetToken TEXT,
+      resetTokenExpiry DATETIME,
       createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `)
+
+  // Safely add columns to existing tables
+  try { await dbInstance.exec(`ALTER TABLE users ADD COLUMN resetToken TEXT`); } catch (e) {}
+  try { await dbInstance.exec(`ALTER TABLE users ADD COLUMN resetTokenExpiry DATETIME`); } catch (e) {}
 
   return dbInstance
 }

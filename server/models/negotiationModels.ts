@@ -19,7 +19,7 @@ export interface IProperty extends Document {
   sqft: string;
   image: string; // cover image
   images: string[]; // all images including cover
-  status: 'Active' | 'Pending' | 'Sold';
+  status: 'draft' | 'published' | 'sold';
   views: number;
   saves: number;
   inquiries: number;
@@ -50,7 +50,7 @@ const PropertySchema = new Schema<IProperty>({
   sqft: { type: String, required: true },
   image: { type: String, required: true },
   images: [{ type: String, required: true }],
-  status: { type: String, enum: ['Active', 'Pending', 'Sold'], default: 'Active' },
+  status: { type: String, enum: ['draft', 'published', 'sold'], default: 'draft' },
   views: { type: Number, default: 0 },
   saves: { type: Number, default: 0 },
   inquiries: { type: Number, default: 0 },

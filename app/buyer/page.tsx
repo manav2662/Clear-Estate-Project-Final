@@ -32,121 +32,7 @@ import dynamic from "next/dynamic"
 
 import { ExpandingSearchDock } from "@/components/ui/expanding-search-dock-shadcnui"
 
-const properties = [
-  {
-    id: 1,
-    title: "Modern Luxury Villa",
-    price: "₹1,03,75,000",
-    location: "Noida, UP",
-    beds: 4,
-    baths: 3,
-    sqft: "3,500",
-    image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=400&h=300&fit=crop",
-    status: "New",
-  },
-  {
-    id: 2,
-    title: "Downtown Penthouse",
-    price: "₹7,38,70,000",
-    location: "Hyderabad, TS",
-    beds: 3,
-    baths: 2,
-    sqft: "2,200",
-    image: "https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?w=400&h=300&fit=crop",
-    status: "Featured",
-  },
-  {
-    id: 3,
-    title: "Heritage Estate",
-    price: "₹17,43,00,000",
-    location: "Kolkata, WB",
-    beds: 5,
-    baths: 4,
-    sqft: "4,800",
-    image: "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=400&h=300&fit=crop",
-    status: "Hot",
-  },
-  {
-    id: 4,
-    title: "Urban Loft",
-    price: "₹5,60,25,000",
-    location: "Bengaluru, KA",
-    beds: 2,
-    baths: 2,
-    sqft: "1,800",
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop",
-    status: "New",
-  },
-  {
-    id: 5,
-    title: "Premium Penthouse",
-    price: "₹12,03,50,000",
-    location: "Pune, MH",
-    beds: 4,
-    baths: 3,
-    sqft: "3,100",
-    image: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=400&h=300&fit=crop",
-    status: "Featured",
-  },
-  {
-    id: 6,
-    title: "City Center Flat",
-    price: "₹4,56,50,000",
-    location: "Chennai, TN",
-    beds: 3,
-    baths: 2,
-    sqft: "2,400",
-    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&h=300&fit=crop",
-    status: "Hot",
-  },
-  {
-    id: 7,
-    title: "Spacious Duplex",
-    price: "₹15,35,50,000",
-    location: "New Delhi, DL",
-    beds: 5,
-    baths: 5,
-    sqft: "5,500",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=300&fit=crop",
-    status: "Active",
-  },
-  {
-    id: 8,
-    title: "Garden Estate",
-    price: "₹7,63,60,000",
-    location: "Lucknow, UP",
-    beds: 4,
-    baths: 3,
-    sqft: "3,800",
-    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=300&fit=crop",
-    status: "New",
-  },
-  {
-    id: 9,
-    title: "Sea-View Apartment",
-    price: "₹23,65,50,000",
-    location: "Mumbai, MH",
-    beds: 4,
-    baths: 4,
-    sqft: "4,500",
-    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&h=300&fit=crop",
-    status: "Featured",
-  },
-  {
-    id: 10,
-    title: "Contemporary House",
-    price: "₹6,47,40,000",
-    location: "Ahmedabad, GJ",
-    beds: 3,
-    baths: 3,
-    sqft: "2,800",
-    image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=400&h=300&fit=crop",
-    status: "Hot",
-  }
-]
-
-
-
+const API_BASE = 'http://localhost:3002/api';
 export default function BuyerDashboard() {
   const router = useRouter()
   const [location, setLocation] = useState("All Locations")
@@ -161,9 +47,29 @@ export default function BuyerDashboard() {
   const [minArea, setMinArea] = useState("")
   const [maxArea, setMaxArea] = useState("")
   const [selectedBHKs, setSelectedBHKs] = useState<string[]>([])
+  const [properties, setProperties] = useState<any[]>([])
+  const [loadingProperties, setLoadingProperties] = useState(true)
   const [suggestions, setSuggestions] = useState<{ type: "property" | "location"; text: string; subtext?: string }[]>([])
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false)
+
+  useEffect(() => {
+    const fetchProperties = async () => {
+      setLoadingProperties(true)
+      try {
+        const res = await fetch(`${API_BASE}/properties`)
+        if (res.ok) {
+          const data = await res.json()
+          setProperties(data)
+        }
+      } catch (err) {
+        console.error("Error fetching properties", err)
+      } finally {
+        setLoadingProperties(false)
+      }
+    }
+    fetchProperties()
+  }, [])
 
   useEffect(() => {
     const fetchSuggestions = async () => {
@@ -178,11 +84,12 @@ export default function BuyerDashboard() {
       const queryLower = searchQuery.toLowerCase()
 
       const propertyHitsList: { type: "property" | "location", text: string, subtext: string }[] = [];
-      properties.forEach(p => {
+      properties.forEach((p: any) => {
+        const propertyLocation = p.location?.city ? `${p.location.city}, ${p.location.state}` : p.location || "";
         if (p.title.toLowerCase().includes(queryLower)) {
-          propertyHitsList.push({ type: "property", text: p.title, subtext: p.location });
-        } else if (p.location.toLowerCase().includes(queryLower)) {
-          propertyHitsList.push({ type: "property", text: p.location, subtext: "Location match" });
+          propertyHitsList.push({ type: "property", text: p.title, subtext: propertyLocation });
+        } else if (propertyLocation.toLowerCase().includes(queryLower)) {
+          propertyHitsList.push({ type: "property", text: propertyLocation, subtext: "Location match" });
         }
       });
       
@@ -266,17 +173,18 @@ export default function BuyerDashboard() {
     return parseInt(sqftStr.replace(/[^0-9]/g, '')) || 0
   }
 
-  const filteredProperties = properties.filter((prop) => {
+  const filteredProperties = properties.filter((prop: any) => {
+    const propertyLocation = prop.location?.city ? `${prop.location.city}, ${prop.location.state}` : prop.location || "";
     // 1. Location match
-    const locationMatch = location === "All Locations" || prop.location.toLowerCase() === location.toLowerCase()
+    const locationMatch = location === "All Locations" || propertyLocation.toLowerCase().includes(location.toLowerCase())
     
     // 2. Search match
     const searchLower = searchQuery.toLowerCase()
     const searchMatch = !searchQuery || 
       prop.title.toLowerCase().includes(searchLower) || 
-      prop.location.toLowerCase().includes(searchLower) ||
-      prop.price.toLowerCase().includes(searchLower) ||
-      prop.beds.toString().includes(searchLower)
+      propertyLocation.toLowerCase().includes(searchLower) ||
+      (prop.price && prop.price.toString().toLowerCase().includes(searchLower)) ||
+      (prop.beds && prop.beds.toString().includes(searchLower))
 
     // 3. Price match
     const propertyPrice = parsePrice(prop.price)
@@ -477,7 +385,13 @@ export default function BuyerDashboard() {
           </div>
         </div>
 
-        {filteredProperties.length > 0 ? (
+        {loadingProperties ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map(i => (
+              <div key={i} className="glass-card h-80 animate-pulse rounded-2xl bg-zinc-900/50 border border-zinc-800" />
+            ))}
+          </div>
+        ) : filteredProperties.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredProperties.map((property) => (
               <Card
@@ -515,8 +429,8 @@ export default function BuyerDashboard() {
                 </p>
                 <h3 className="font-semibold mb-2 text-white">{property.title}</h3>
                 <p className="text-sm text-muted-foreground flex items-center gap-1 mb-4">
-                  <MapPin className="w-4 h-4" />
-                  {property.location}
+                  <MapPin className="w-4 h-4 text-primary" />
+                  {property.location?.city ? `${property.location.city}, ${property.location.state}` : property.location}
                 </p>
                 <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
                   <span className="flex items-center gap-1">

@@ -10,7 +10,7 @@ export const sellerService = {
     
     // Calculate conversion rate: (Sold properties / Total properties)
     const totalProperties = properties.length;
-    const soldProperties = properties.filter(p => p.status === 'Sold').length;
+    const soldProperties = properties.filter(p => p.status === 'sold').length;
     const conversionRate = totalProperties > 0 ? (soldProperties / totalProperties) * 100 : 0;
 
     return {

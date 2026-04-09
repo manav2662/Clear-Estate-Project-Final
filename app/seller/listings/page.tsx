@@ -143,12 +143,12 @@ export default function MyListings() {
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <Badge
-                  className={`absolute top-3 left-3 px-3 py-1 font-bold ${
-                    property.status === "Active"
-                      ? "bg-green-500 text-white"
-                      : property.status === "Pending"
-                      ? "bg-yellow-500 text-white"
-                      : "bg-orange-500 text-white"
+                  className={`absolute top-3 left-3 px-3 py-1 font-bold capitalize ${
+                    property.status === "published"
+                      ? "bg-green-500 text-white shadow-lg"
+                      : property.status === "draft"
+                      ? "bg-zinc-500 text-white shadow-lg"
+                      : "bg-orange-500 text-white shadow-lg"
                   }`}
                 >
                   {property.status}
@@ -252,10 +252,10 @@ export default function MyListings() {
             <div className="space-y-6">
               <h4 className="font-bold text-lg text-white">Listing Status</h4>
               <div className="grid grid-cols-4 gap-4">
-                {["All", "Active", "Pending", "Sold"].map((status) => (
+                {["All", "published", "draft", "sold"].map((status) => (
                   <button
                     key={status}
-                    className={`py-4 rounded-2xl text-sm font-bold transition-all border ${
+                    className={`py-4 rounded-2xl text-sm font-bold transition-all border capitalize ${
                       statusFilter === status
                         ? "bg-orange-500 text-white border-transparent shadow-lg orange-glow"
                         : "bg-zinc-900 text-muted-foreground border-zinc-800 hover:border-orange-500/50"

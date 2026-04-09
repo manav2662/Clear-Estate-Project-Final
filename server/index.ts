@@ -8,6 +8,7 @@ dotenv.config();
 import { connectMongo } from './lib/mongoDb';
 import negotiationRoutes from './routes/negotiationRoutes';
 import sellerRoutes from './routes/sellerRoutes';
+import propertyRoutes from './routes/propertyRoutes';
 import { handleNegotiationSockets } from './sockets/negotiationHandler';
 import { analyticsService } from './services/advancedServices';
 
@@ -32,6 +33,7 @@ app.options('*', cors()); // Handle preflight requests
 // Routes
 app.use('/api', negotiationRoutes);
 app.use('/api/seller', sellerRoutes);
+app.use('/api/properties', propertyRoutes);
 
 app.get('/health', (req: express.Request, res: express.Response) => {
   res.send({ status: 'ok', timestamp: new Date().toISOString() });
